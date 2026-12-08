@@ -1,0 +1,9 @@
+Comparison of the supplied reference logs with the earlier archived paper logs (timing fields excluded).
+Table 1: facts per directory [12, 12] -> identical
+Table 2: facts per directory [82, 82] -> identical
+Table 3: facts per directory [334, 334] -> identical
+Table 4: facts per directory [19, 19] -> identical
+Table 5: facts per directory [8, 8] -> identical
+Table 6: facts per directory [33, 33] -> identical
+Table 7: facts per directory [16, 16] -> identical
+ALL TABLES IDENTICAL (timing-free)

@@ -1,0 +1,4 @@
+Schur_7_GAP_results/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc

@@ -1,0 +1,5 @@
+records read: SCAN 79, tensor squares 79, J_2 79
+groups checked: 79 | groups with a disagreement: 0
+capability: decided by Theorem 1.3 in 45 cases (agreeing with GAP: 45); undecided 34; capable among undecided: [(729, 445), (729, 462), (729, 473)]
+k=0 groups: 16 | exponent-p groups (t=0): 8
+Extended audit: exact sigma, exact J2 factors, exact epicenter, equality and capability inclusions checked.

@@ -1,0 +1,54 @@
+name: Run GAP tables
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Full computation or quick smoke test
+        type: choice
+        options: [full, quick]
+        default: full
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install GAP 4.16.1
+        uses: gap-actions/setup-gap@v3
+        with:
+          gap-version: '4.16.1'
+      - name: Build ANUPQ executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          pkgdir=$(find "$GAPROOT/pkg" -maxdepth 1 -type d -iname 'anupq*' -print -quit)
+          test -n "$pkgdir"
+          cd "$pkgdir"
+          ./configure --with-gaproot="$GAPROOT"
+          make -j2
+      - name: Verify archived source and log hashes
+        run: sha256sum -c SHA256SUMS.txt
+      - name: Run notebook computations
+        env:
+          MODE: ${{ inputs.mode }}
+        run: python run_all.py --mode "$MODE"
+      - name: Check theoretical formulas and compare reference outputs
+        if: inputs.mode == 'full'
+        run: |
+          python verification/linear_algebra_check.py Schur_7_GAP_results/Table3.log
+          python verification/compare_runs.py results Schur_7_GAP_results
+      - name: Save generated logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GAP-results-${{ inputs.mode }}
+          path: Schur_7_GAP_results/
+          if-no-files-found: warn
